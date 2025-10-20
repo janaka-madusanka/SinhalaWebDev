@@ -35,7 +35,7 @@ app.use(
 
 mongoose.connect("mongodb+srv://Admin:1234@cluster0.o539p9e.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0").then(()=> console.log("DB Connected")).catch((err)=> console.log("DB Connection Error: ", err));
 
-
+//test committed
 
 app.use('/products', productRouter);
 app.use('/users', userRouter);

@@ -54,3 +54,23 @@ export async function deleteProduct(req, res) {
         res.status(500).json({ error: err.message });
     }
 }
+
+// Update a product
+export async function updateProduct(req, res) {
+    try {
+        if (!isAdmin(req)) {
+            return res.status(403).json({ message: "Forbidden: Only admins can update products" });
+        }
+
+        const { id } = req.params;
+        const updatedProduct = await Product.findByIdAndUpdate(id, req.body, { new: true });
+
+        if (!updatedProduct) {
+            return res.status(404).json({ message: "Product not found" });
+        }
+
+        res.status(200).json({ message: "Product updated successfully", product: updatedProduct });
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+}

@@ -1,3 +1,4 @@
+
 import Product from '../models/Product.js';
 import { isAdmin } from './userController.js';
 
@@ -7,12 +8,13 @@ export async function createProduct(req, res) {
     try {
         if (!isAdmin(req)) {
             return res.status(403).json({ message: "Forbidden: Only admins can create products" });
-        }
+        }else{
 
         const newProduct = new Product(req.body);
         await newProduct.save();
 
         res.status(201).json({ message: "Product created successfully" });
+        }
     } catch (err) {
         res.status(500).json({ error: err.message });
     }
@@ -74,3 +76,32 @@ export async function updateProduct(req, res) {
         res.status(500).json({ error: err.message });
     }
 }
+
+//get product by id
+
+export async function getProductById(req, res) {
+    const { id } = req.params;
+    try {
+        const product =  await Product.findById(id);
+        if (!product) {
+         res.status(404).json({ message: "Product not found" });
+         return;
+        }
+
+        if (product.isAvailable){
+            res.status(200).json(product);
+        } else {
+            if (!isAdmin(req)) {
+                return res.status(403).json({ message: "product not available now" });
+            }else{
+                res.status(200).json(product);
+            }
+        }
+        
+
+        
+    }catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+}
+ 

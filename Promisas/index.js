@@ -1,7 +1,7 @@
-const isNetworkOk = true;   
+// const isNetworkOk = true;   
 
 
-const networkPromise = new Promise((resolve, reject) => {
+/* const networkPromise = new Promise((resolve, reject) => {
     
     setTimeout(() => {
         if(isNetworkOk){
@@ -23,4 +23,21 @@ networkPromise
     .catch((result) => {
         console.log("You are offline, please check your network connection");
         console.log(`Cannot fetch data for user: ${result}`);
+    }); */
+
+    import express from 'express';
+    import bodyParser from 'body-parser';
+
+    const app = express();
+    app.use(bodyParser.json());
+    const PORT = 3000;
+    
+
+    app.listen(PORT, () => {
+        console.log(`Server is running on http://localhost:${PORT}`);
     });
+
+app.post("/user", (req, res) => {
+  console.log(req.body.name)
+  res.json({ message: "POST data received" });
+});
